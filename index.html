@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1: Advanced Premium Tech Insights Blog Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        /* Color Variable Management Systems */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #111827;
+            --border-line: rgba(255, 255, 255, 0.06);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-glow: #6366f1;
+            --accent-purple: #a855f7;
+        }
+
+        /* Light Mode Structural Overrides */
+        body.light-theme {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --border-line: rgba(15, 23, 42, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-glow: #4f46e5;
+            --accent-purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Sticky Reading Progress Header Framework */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(var(--bg-card), 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            z-index: 1000;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scroll-progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: transparent;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-glow), var(--accent-purple));
+        }
+
+        .blog-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .blog-logo span {
+            color: var(--accent-glow);
+        }
+
+        /* Theme Toggle Interactive Pill */
+        .theme-toggle-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-line);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Core Global Grid System Panel Layout */
+        .main-portal-layout {
+            max-width: 1300px;
+            margin: 100px auto 0 auto;
+            padding: 0 4%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Category Filter Tags Track Wrapper */
+        .category-filter-row {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .filter-pill {
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-line);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .filter-pill.active {
+            background-color: var(--accent-glow);
+            color: white;
+            border-color: var(--accent-glow);
+        }
+
+        /* Left Editorial Column Styles */
+        .content-editorial-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .article-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .meta-author-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-line);
+            padding-bottom: 15px;
+        }
+
+        /* Inline Rich Audio Article Player Component Module */
+        .audio-player-box {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px dashed var(--accent-glow);
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .player-left-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .play-trigger-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--accent-glow);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            outline: none;
+        }
+
+        /* Simulated Audio Frequency Visual Waves */
+        .audio-wave-animation {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            height: 20px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            height: 5px;
+            background-color: var(--accent-glow);
+            border-radius: 2px;
+        }
+
+        .audio-wave-animation.playing .wave-bar {
+            animation: soundBounce 0.6s ease infinite alternate;
+        }
+
+        .audio-wave-animation.playing .wb-2 {
+            animation-delay: 0.15s;
+        }
+
+        .audio-wave-animation.playing .wb-3 {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes soundBounce {
+            from {
+                height: 4px;
+            }
+
+            to {
+                height: 20px;
+            }
+        }
+
+        /* Dynamic Render Host Box with Smooth Crossfade */
+        #dynamic-content-host {
+            animation: fadeInState 0.4s ease-in-out;
+        }
+
+        @keyframes fadeInState {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .narrative-body h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+        }
+
+        .narrative-body p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Integrated Concept Display Graphic Node Elements Layout */
+        .visual-concept-container {
+            margin: 35px 0;
+            background: rgba(15, 23, 42, 0.02);
+            border: 1px solid var(--border-line);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .concept-canvas-board {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Bullet Target Points Tags Spec Override layout */
+        .target-spec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .target-spec-list li {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .target-spec-list li::before {
+            content: "•";
+            color: var(--accent-glow);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Dynamic Micro-Interaction Clap Counter Engine */
+        .article-actions-footer {
+            margin-top: 40px;
+            border-top: 1px solid var(--border-line);
+            padding-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .clap-trigger-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-line);
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .clap-trigger-btn:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-glow);
+        }
+
+        .clap-pop-bubble {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-purple);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            opacity: 0;
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -15px);
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Right Sidebar Component Widgets Stack */
+        .sidebar-widgets-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        /* Modern Sparklines List Dynamic Metrics Modules */
+        .stack-metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .metric-meta-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stack-icon-frame {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--accent-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Simplified Pure Inline Vector Graphs Mappings rules */
+        .sparkline-vector {
+            width: 70px;
+            height: 25px;
+            stroke: var(--accent-glow);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .sp-purple {
+            stroke: var(--accent-purple);
+        }
+
+        /* Tech Category Badge Badging Options UI elements */
+        .badge-pill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge-tag-lbl {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .b-core {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .b-essential {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .b-critical {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        @media (max-width: 950px) {
+            .main-portal-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="light-theme">
+    <header class="header-nav">
+        <div class="blog-logo">My Tech <span>Insights Blog</span></div>
+        <button class="theme-toggle-btn" onclick="toggleSystemThemeMode()">☀️ <span>Light Paper</span></button>
+
+        <div class="scroll-progress-container">
+            <div id="scroll-bar-node" class="scroll-progress-bar"></div>
+        </div>
+    </header>
+
+    <main class="main-portal-layout">
+
+        <div class="category-filter-row">
+            <div class="filter-pill active" onclick="switchCategoryState('all', this)">All</div>
+            <div class="filter-pill" onclick="switchCategoryState('front-end', this)">Front-end</div>
+            <div class="filter-pill" onclick="switchCategoryState('back-end', this)">Back-end</div>
+            <div class="filter-pill" onclick="switchCategoryState('devops', this)">DevOps</div>
+            <div class="filter-pill" onclick="switchCategoryState('database', this)">Database</div>
+        </div>
+
+        <section class="content-editorial-container">
+            <h1 id="article-main-title" class="article-title">The Future of Modern Web Development Ecosystems</h1>
+
+            <div class="meta-author-row">
+                <span>📅 Published: June 8, 2026</span>
+                <span>✍️ Author: Aruniya S</span>
+                <span id="reading-time-indicator" style="color: var(--accent-glow); font-weight: 600;">⏱️ 3 Min
+                    Read</span>
+            </div>
+
+            <div class="audio-player-box">
+                <div class="player-left-info">
+                    <button id="audio-play-trigger" class="play-trigger-icon"
+                        onclick="toggleAudioSimulation()">▶</button>
+                    <div>
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary);">Listen to Article
+                            Sequence</p>
+                        <p id="audio-status" style="font-size: 0.75rem; color: var(--text-secondary);">Audio playback
+                            stream offline.</p>
+                    </div>
+                </div>
+                <div id="audio-wave-field" class="audio-wave-animation">
+                    <div class="wave-bar wb-1"></div>
+                    <div class="wave-bar wb-2"></div>
+                    <div class="wave-bar wb-3"></div>
+                </div>
+            </div>
+
+            <div id="dynamic-content-host" class="narrative-body">
+            </div>
+
+            <div class="article-actions-footer">
+                <button class="clap-trigger-btn" onclick="executeClapIncrementEngine(this)">
+                    👏 Clap Core Node
+                    <span id="clap-counter-value" style="color: var(--accent-purple); font-weight:800;">42</span>
+                    <span id="pop-bubble" class="clap-pop-bubble">+1</span>
+                </button>
+            </div>
+        </section>
+
+        <aside class="sidebar-widgets-panel">
+
+            <div class="sidebar-card">
+                <h3>Popular Tech Stack Velocity</h3>
+
+                <div class="stack-metric-row">
+                    <div class="metric-meta-block">
+                        <div class="stack-icon-frame">RE</div>
+                        <span style="font-size:0.95rem; font-weight:600;">React Ecosystem</span>
+                    </div>
+                    <svg class="sparkline-vector">
+                        <polyline points="0,20 15,18 30,8 45,12 60,2 70,5" />
+                    </svg>
+                </div>
+
+                <div class="stack-metric-row">
+                    <div class="metric-meta-block">
+                        <div class="stack-icon-frame">TS</div>
+                        <span style="font-size:0.95rem; font-weight:600;">TypeScript Logic</span>
+                    </div>
+                    <svg class="sparkline-vector sp-purple">
+                        <polyline points="0,22 15,15 30,19 45,5 60,9 70,2" />
+                    </svg>
+                </div>
+
+                <div class="stack-metric-row">
+                    <div class="metric-meta-block">
+                        <div class="stack-icon-frame">NO</div>
+                        <span style="font-size:0.95rem; font-weight:600;">Node.js Runtime</span>
+                    </div>
+                    <svg class="sparkline-vector">
+                        <polyline points="0,15 15,10 30,12 45,22 60,4 70,1" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Priority Technology Nodes</h3>
+
+                <div class="badge-pill-row">
+                    <span style="font-size:0.9rem; font-weight:500;">Semantic Structuring</span>
+                    <span class="badge-tag-lbl b-core">Core</span>
+                </div>
+                <div class="badge-pill-row">
+                    <span style="font-size:0.9rem; font-weight:500;">Flexbox/Grid Alignment</span>
+                    <span class="badge-tag-lbl b-essential">Essential</span>
+                </div>
+                <div class="badge-pill-row">
+                    <span style="font-size:0.9rem; font-weight:500;">Asynchronous Fetch APIs</span>
+                    <span class="badge-tag-lbl b-critical">Critical</span>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <script>
+        // Data Vault containing structurally isolated content layers for each tab
+        const blogContentMatrix = {
+            "all": {
+                title: "The Future of Modern Web Development Ecosystems",
+                readingTime: "⏱️ 3 Min Read",
+                html: `
+                    <h2>Introduction</h2>
+                    <p>Web development architectures are advancing at an extraordinary rate. From simple flat document styling models to state-persisted full-stack MERN stacks, understanding core foundational nodes is crucial to creating high-performance micro-service applications.</p>
+                    <h2>Key Technologies to Master</h2>
+                    <p>To establish yourself as an efficient structural front-end or full-stack software engineer, you must cultivate deep technical command over the following core technical vectors:</p>
+                    <ul class="target-spec-list">
+                        <li><strong>Semantic HTML:</strong> Ensuring rich machine-readable metadata structures and robust SEO configuration layers.</li>
+                        <li><strong>Responsive Layout Engine Matrix:</strong> Guaranteeing adaptive screen grid layouts across broad viewports.</li>
+                        <li><strong>JavaScript (DOM Manipulation):</strong> Driving structural runtime logic, micro-state synchronization, and dynamic interactivity.</li>
+                    </ul>
+                    <div class="visual-concept-container">
+                        <h3 style="font-size:1.1rem; margin-bottom:15px; text-align:left;">Visualizing the Systemic Component Lifecycle Matrix</h3>
+                        <div class="concept-canvas-board">
+                            <svg viewBox="0 0 400 180" width="100%" height="auto" style="background:#f8fafc; border-radius:8px;">
+                                <rect x="20" y="60" width="90" height="50" rx="8" fill="#6366f1" />
+                                <text x="65" y="90" fill="white" font-weight="bold" font-size="12" text-anchor="middle">HTML Core</text>
+                                <path d="M 110 85 L 140 85" stroke="#94a3b8" stroke-width="2" />
+                                <rect x="155" y="60" width="90" height="50" rx="8" fill="#a855f7" />
+                                <text x="200" y="90" fill="white" font-weight="bold" font-size="12" text-anchor="middle">CSS Matrix</text>
+                                <path d="M 245 85 L 275 85" stroke="#94a3b8" stroke-width="2" />
+                                <rect x="290" y="60" width="90" height="50" rx="8" fill="#10b981" />
+                                <text x="335" y="90" fill="white" font-weight="bold" font-size="12" text-anchor="middle">JS Engine</text>
+                            </svg>
+                        </div>
+                        <p style="font-size:0.8rem; color: var(--text-secondary); text-align:left;">Figure 1.0: Process map representation detailing structural assets compilation sequence order flows.</p>
+                    </div>`
+            },
+            "front-end": {
+                title: "Next-Gen Frontend Paradigms: Component Architecture",
+                readingTime: "⏱️ 2 Min Read",
+                html: `
+                    <h2>The Evolution of UI Mappings</h2>
+                    <p>Modern client-side scripting revolves heavily around declarative UI paradigms, virtual DOM reconciliations, and modular components encapsulation loops. It transforms pure code blocks into fluid user micro-experiences.</p>
+                    <h2>Advanced UI Toolkits</h2>
+                    <ul class="target-spec-list">
+                        <li><strong>React Functional Nodes:</strong> Managing custom component lifecycle hooks and state propagation vectors.</li>
+                        <li><strong>CSS Grid Layout Systems:</strong> Compiling high-density analytical dashboards without framework dependencies.</li>
+                        <li><strong>TypeScript Integration Layers:</strong> Intercepting runtime data mapping bugs directly at code compile-time.</li>
+                    </ul>`
+            },
+            "back-end": {
+                title: "Scalable Microservice Backends & Server Runtimes",
+                readingTime: "⏱️ 4 Min Read",
+                html: `
+                    <h2>Decoupled Server Logic Pipelines</h2>
+                    <p>Modern server layers demand non-blocking, asynchronous event-driven I/O engines capable of streaming multiple telemetry connection strings concurrently.</p>
+                    <h2>Core Back-end Specializations</h2>
+                    <ul class="target-spec-list">
+                        <li><strong>Node.js Event Loops:</strong> Leveraging execution frames without creating processing bottlenecks.</li>
+                        <li><strong>Express Middleware Clusters:</strong> Securing verification nodes, authorization tokens, and access routes.</li>
+                        <li><strong>REST vs GraphQL Engines:</strong> Optimizing corporate payload deliveries to minimize client footprint sizes.</li>
+                    </ul>`
+            },
+            "devops": {
+                title: "Automated Deployment Pipelines & Container Nodes",
+                readingTime: "⏱️ 2 Min Read",
+                html: `
+                    <h2>Continuous Deployment Configurations</h2>
+                    <p>DevOps transforms human operational errors into automated infrastructure code files, mapping rapid micro-sprint updates instantly into live cloud servers.</p>
+                    <h2>CI/CD Implementation Modules</h2>
+                    <ul class="target-spec-list">
+                        <li><strong>Docker Containerization:</strong> Isolating full development runtimes inside immutable sandbox environments.</li>
+                        <li><strong>GitHub Action Workflows:</strong> Running lint checks, code validation, and auto-build triggers on every code push.</li>
+                        <li><strong>Cloud Provisioning Maps:</strong> Allocating processing servers based on target active request weights.</li>
+                    </ul>`
+            },
+            "database": {
+                title: "Data Persistence: Document Collections & Caching Engines",
+                readingTime: "⏱️ 3 Min Read",
+                html: `
+                    <h2>Architecting Modern Big Data Storehouses</h2>
+                    <p>Application reliability depends directly on database query speed, write optimization mechanics, and indexing design structures.</p>
+                    <h2>Database Architecture Focus Areas</h2>
+                    <ul class="target-spec-list">
+                        <li><strong>MongoDB Document Nodes:</strong> Mapping flexible BSON schemas to handle schema alterations on-the-fly.</li>
+                        <li><strong>Indexing Optimization:</strong> Accelerating target collection retrieval algorithms by up to 300%.</li>
+                        <li><strong>Redis Caching Pipelines:</strong> Storing high-frequency active tokens inside RAM layers to reduce server stress.</li>
+                    </ul>`
+            }
+        };
+
+        // Function responsible for switching category data views instantly
+        function switchCategoryState(categoryKey, selectedPill) {
+            // Step 1: Manage active pill visual classes toggling
+            const allPills = document.querySelectorAll('.filter-pill');
+            allPills.forEach(pill => pill.classList.remove('active'));
+            selectedPill.classList.add('active');
+
+            // Step 2: Grab data packet from matrix
+            const targetedData = blogContentMatrix[categoryKey];
+
+            // Step 3: Trigger fluid UI mutations
+            const titleElement = document.getElementById("article-main-title");
+            const timeElement = document.getElementById("reading-time-indicator");
+            const hostContainer = document.getElementById("dynamic-content-host");
+
+            // Resetting audio status if playing during switch
+            isAudioPlaying = true;
+            toggleAudioSimulation();
+
+            // Injecting data and triggering smooth restart animation sequence
+            titleElement.innerText = targetedData.title;
+            timeElement.innerText = targetedData.readingTime;
+
+            hostContainer.style.animation = 'none';
+            hostContainer.offsetHeight; // Force layout engine browser reflow rule
+            hostContainer.innerHTML = targetedData.html;
+            hostContainer.style.animation = 'fadeInState 0.4s ease-in-out';
+        }
+
+        // Initialize with default standard track data package
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("dynamic-content-host").innerHTML = blogContentMatrix["all"].html;
+        });
+
+        // Theme Configuration Toggles Layer Matrix
+        function toggleSystemThemeMode() {
+            const bodyNode = document.body;
+            bodyNode.classList.toggle("light-theme");
+
+            const btnSpan = document.querySelector(".theme-toggle-btn span");
+            if (bodyNode.classList.contains("light-theme")) {
+                btnSpan.innerText = "Light Paper";
+                document.querySelector(".theme-toggle-btn").firstChild.textContent = "☀️ ";
+            } else {
+                btnSpan.innerText = "Dark Mode";
+                document.querySelector(".theme-toggle-btn").firstChild.textContent = "🌙 ";
+            }
+        }
+
+        // Scroll Progress Monitoring Gauge Trigger Function
+        window.onscroll = function () {
+            const windowScrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const currentScrollPosition = window.scrollY;
+            const scrollPercentage = (currentScrollPosition / windowScrollHeight) * 100;
+            document.getElementById("scroll-bar-node").style.width = `${scrollPercentage}%`;
+        };
+
+        // Audio Player Multi-state Simulation Pipeline
+        let isAudioPlaying = false;
+        function toggleAudioSimulation() {
+            const playBtn = document.getElementById("audio-play-trigger");
+            const statusText = document.getElementById("audio-status");
+            const waveField = document.getElementById("audio-wave-field");
+
+            isAudioPlaying = !isAudioPlaying;
+
+            if (isAudioPlaying) {
+                playBtn.innerText = "⏸";
+                statusText.innerText = "Streaming narrative voice synthesize matrix operational...";
+                waveField.classList.add("playing");
+            } else {
+                playBtn.innerText = "▶";
+                statusText.innerText = "Playback stream paused.";
+                waveField.classList.remove("playing");
+            }
+        }
+
+        // Micro Engagement Clap Counter State Mutation Matrix
+        let globalClapsCount = 42;
+        function executeClapIncrementEngine(buttonEl) {
+            globalClapsCount++;
+            document.getElementById("clap-counter-value").innerText = globalClapsCount;
+
+            const bubbleNode = document.getElementById("pop-bubble");
+            bubbleNode.style.animation = "none";
+            bubbleNode.offsetHeight;
+            bubbleNode.style.animation = "popUp 0.5s ease-out";
+        }
+    </script>
+</body>
+
+</html>
